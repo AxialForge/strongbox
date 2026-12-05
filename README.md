@@ -1,8 +1,10 @@
-<p align="center"><img src="docs/logo.png" width="96" alt="Strongbox logo"></p>
-
 # Strongbox
 
-A LAN-only, locally encrypted vault for hardware, website, e-mail and key credentials on a Raspberry Pi.
+<img src="docs/images/icon.png" width="96" align="right" alt="Strongbox icon">
+
+Strongbox is **a LAN-only, locally encrypted vault on a Raspberry Pi** for hardware, website, e-mail and key credentials. Unlock it with a passphrase, a key file or both; everything is encrypted at rest, record by record.
+
+**[Website](https://axialforge.github.io/strongbox/)** · **[Download the latest version](https://github.com/AxialForge/strongbox/releases/latest)** · [Releases](https://github.com/AxialForge/strongbox/releases) · [Setup guide](docs/RASPBERRY-PI.md)
 
 - **Types you define**: Hardware, Services, Websites, E-mail and Keys & licences to start; add your own with their own fields.
 - **Nested entries**: a server holds its VMs, and a service (MediaLedger, Plex…) nests under the hardware it runs on.

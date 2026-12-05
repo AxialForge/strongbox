@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strongbox: a LAN-only encrypted vault on a Raspberry Pi</title>
+<meta name="description" content="Strongbox is a free, open-source, LAN-only credential vault for a Raspberry Pi. Hardware, website, e-mail and key credentials, encrypted at rest, reachable only from your home network.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=0.13.0">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Strongbox</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">Security</a>
+      <a href="#install">Install</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/strongbox">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Every login in the house, locked in one box.</h1>
+      <p class="lede">Strongbox is a credential vault that runs on your own Raspberry Pi and is reachable only from your home network. Hardware logins, websites, e-mail accounts, licence keys and recovery codes, encrypted at rest, with nothing sent to anyone's cloud.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/strongbox/releases/latest">Get Strongbox 0.13.0</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Free and open source (MIT) · Raspberry Pi or any Linux box · Node 22.5+ · LAN only · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="heroicon" src="images/hero-icon.png" alt="Strongbox icon">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>What Strongbox does</h2>
+    <p class="lede">Built for a home lab: the servers, the services on them, and every account that signs in to something.</p>
+    <div class="grid g3">
+<div class="card"><h3>Types you define</h3><p>Hardware, Services, Websites, E-mail and Keys &amp; licences to start. Add your own types with their own fields.</p></div>
+<div class="card"><h3>Nested entries</h3><p>A server holds its VMs, and a service nests under the hardware it runs on. IP and MAC addresses feed one network table that flags duplicates.</p></div>
+<div class="card"><h3>Many ways to sign in</h3><p>Each account has a kind: password, PIN, fingerprint, hardware key, passkey, recovery key, or "signs in with another entry".</p></div>
+<div class="card"><h3>Recovery material</h3><p>Backup-code sets you tick off with a low-stock warning, security questions, app passwords, API tokens, SSH keys and recovery phrases.</p></div>
+<div class="card"><h3>Password generator</h3><p>Presets and requirements: length, required kinds of characters, and only the symbols a device allows.</p></div>
+<div class="card"><h3>Health report</h3><p>Flags weak, reused, old, expiring and known-breached passwords, with rotation reminders.</p></div>
+<div class="card"><h3>Review queue</h3><p>Import hundreds of logins from a password-manager export and go through them one card at a time, pausable, with suggestions and an Archive.</p></div>
+<div class="card"><h3>Safety net</h3><p>Encrypted backups and restore from the app, key rotation, attachments, an emergency sheet, Wi-Fi QR codes, trash and an activity log.</p></div>
+<div class="card"><h3>Templates and tags</h3><p>Built-in templates or ones saved from any entry, coloured tags, favourites, specs and notes, live authenticator codes.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>How your data is protected</h2>
+    <p class="lede">The vault key only ever exists in the Pi's memory while the vault is unlocked. Here is all of it, in plain words.</p>
+    <div class="grid g2">
+<div class="card"><h3>Unlock like a Synology volume</h3><p>A passphrase, a key file, or both, plus an optional recovery key. It auto-locks when idle, and a reboot or restart locks it too.</p></div>
+<div class="card"><h3>Encrypted at rest</h3><p>scrypt → AES-256-GCM, every record sealed separately. Titles, notes, fields and passwords are all encrypted before they reach the database; only ids and timestamps are not.</p></div>
+<div class="card"><h3>Secrets on request only</h3><p>Lists, search, health and notifications never carry a secret or even an entry title. A password leaves the server only when you press Reveal, one value at a time, and every reveal is logged.</p></div>
+<div class="card"><h3>LAN only, HTTPS only</h3><p>Meant to sit behind Caddy with an internal certificate on your home network. The guide never offers a plain-http address and says never to publish it to the internet.</p></div>
+<div class="card"><h3>Accounts and roles</h3><p>Give each person their own account. Standard accounts can read but never change anything, and two-factor codes protect the admin.</p></div>
+<div class="card"><h3>Zero runtime dependencies</h3><p>Node's own crypto, SQLite and HTTP modules. No native add-ons, no CDN, nothing to <code>npm install</code> for the server.</p></div>
+</div>
+<p class="small mute">Hardening steps (swap off, key file off the Pi, short auto-lock) are in the <a href="https://github.com/AxialForge/strongbox/blob/main/docs/RASPBERRY-PI.md">Raspberry Pi guide</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <span class="tag">Install</span>
+    <h2>Install on a Raspberry Pi</h2>
+    <div class="grid g2">
+<div>
+<h3>1. Run the installer</h3>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/AxialForge/strongbox/main/server/install.sh -o strongbox-install.sh
+sudo bash strongbox-install.sh</code></pre>
+<p>It creates a <code>strongbox</code> service user, a data folder in <code>/var/lib/strongbox</code>, and a service on port 8083. Options: <code>--port=&lt;n&gt;</code>, <code>--auto-update</code>, and <code>--share=//host/share --folder=Name</code> to copy backups to a NAS share.</p>
+<h3>2. Put Caddy in front</h3>
+<ol class="steps">
+  <li>Add the Strongbox site block from the Pi guide to your Caddyfile and reload Caddy. It's HTTPS only, with <code>tls internal</code>.</li>
+  <li>Point a name such as <code>strongbox.home</code> at the Pi in your router's DNS.</li>
+  <li>Open it, sign in as <code>admin</code> with the password the installer asked for, and create the vault.</li>
+</ol>
+<p><a href="https://github.com/AxialForge/strongbox/blob/main/docs/RASPBERRY-PI.md">Full Raspberry Pi guide</a>: Caddy, built-in HTTPS, hardening and restoring a backup.</p>
+</div>
+<div>
+<h3>Try it on your PC first</h3>
+<p>Needs Node 22.5 or newer.</p>
+<pre><code>npm run dev    # http://localhost:8083, data in ./.devdata
+node app/server/server.js --data=.devdata --set-password
+npm test</code></pre>
+<h3>Home Assistant</h3>
+<p>Settings → Home Assistant gives a read-only status URL that reports counts only (entries, weak, reused, old, expiring) and whether the vault is locked, never any content.</p>
+<h3>More guides</h3>
+<ul><li><a href="https://github.com/AxialForge/strongbox/blob/main/docs/REVIEW-QUEUE.md">Review queue</a>: going through a big import one card at a time.</li><li><a href="https://github.com/AxialForge/strongbox/blob/main/docs/CREDENTIAL-TYPES.md">Credential types</a>: backup codes, recovery phrases, tokens and where each goes.</li><li><a href="https://github.com/AxialForge/strongbox/blob/main/docs/TWO-FACTOR.md">Two-factor</a>: TOTP, recovery codes, security keys.</li></ul>
+</div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions</h2>
+    <details><summary>Is Strongbox free?</summary><p>Yes. Free and open source under the MIT licence.</p></details>
+<details><summary>Is it a sync service or a browser extension?</summary><p>No. It's a vault on your own network that you open in a browser. There's no cloud sync, no extension and no password sharing outside your home.</p></details>
+<details><summary>What if I lose the passphrase or key file?</summary><p>Use the recovery key if you created one. Without the unlock factors or the recovery key, the data can't be decrypted, by design. Keep the recovery key on paper, separate from backups.</p></details>
+<details><summary>Can I import from another password manager?</summary><p>Yes, from a CSV export. Big imports go through the <a href="https://github.com/AxialForge/strongbox/blob/main/docs/REVIEW-QUEUE.md">review queue</a> so you can check each login.</p></details>
+<details><summary>What is Bracket?</summary><p>Strongbox is built on <a href="https://github.com/AxialForge/bracket">Bracket</a>, AxialForge's shared core for small self-hosted apps: security model, themes, cards and the editable dashboard.</p></details>
+<details><summary>Where do I report a problem?</summary><p>Open an issue on <a href="https://github.com/AxialForge/strongbox/issues">GitHub</a>. Never include a real password or vault file.</p></details>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Strongbox · MIT licence · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/strongbox">Source code</a>
+    <a href="https://github.com/AxialForge/strongbox/blob/main/docs/RASPBERRY-PI.md">Pi guide</a>
+    <a href="https://github.com/AxialForge/strongbox/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/AxialForge/strongbox/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
